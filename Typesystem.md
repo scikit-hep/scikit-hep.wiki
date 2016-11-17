@@ -58,11 +58,26 @@ event = Record(
                             False, None))
 ```
 
-# Features supported by ROOT TTrees
+Note that a function type was not included.
 
+# Features supported by various kinds of datasets
 
+| Kind | ROOT | Numpy |
+| ---- | ---- | ----- |
+| Anything   | | |
+| Nothing    | | |
+| Null       | | |
+| Boolean    | yes | yes |
+| Number     | IEEE | IEEE |
+| String     | bytes | bytes and utf-32le |
+| Tensor     | yes | yes |
+| Collection | yes | yes |
+| Mapping    | | |
+| Record     | yes | of primitives |
+| Union      | class hierarchies | nullable X |
+| Reference  | yes | |
 
+   * Here, "primitives" means Boolean, Number, String.
+   * "nullable X" means _Union(Null(), X)_ for some X.
 
-
-
-
+No dataset should be able to contain a Nothing; it exists only for evaluation of functions.
