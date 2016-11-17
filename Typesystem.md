@@ -33,6 +33,32 @@ Although this typesystem has a "reference" type for cross-references, those cros
       * **fields:** mapping from field names to schemas.
    * **Union:** tagged union of a set of types: a member may be an instance of any (often called a "sum type"). Useful for describing nullable types (e.g. _Union(Null(), String("utf-8", None))_) and class hierarchies (e.g. union of all concrete classes in the hierarchy).
       * **possibilities:** unordered collection of unique possibilities (no overlaps), with unions of unions flattened to only one level.
+   * **Reference:** index into another collection. Useful for describing pointers and non-treelike data.
+      * **path:** sequence of strings and integers that points to an ordered collection in the schema. An instance of a Reference is the index of an element in that ordered collection.
+
+Here is a schema illustrating the use of Reference.
+
+```
+event = Record(
+          tracks = Collection(Record(
+                                pt = Number(False, True, 8),
+                                eta = Number(False, True, 8),
+                                phi = Number(False, True, 8)),
+                              True, None),
+          muons = Collection(Record(
+                               energy = Number(False, True, 8),
+                               isolation = Number(False, True, 8),
+                               track = Reference("tracks")),
+                             False, None),
+          jets = Collection(Record(
+                               energy = Number(False, True, 8),
+                               mass = Number(False, True, 8),
+                               isolation = Number(False, True, 8),
+                               tracks = Collection(Reference("tracks"), False, None)),
+                            False, None))
+```
+
+# Features supported by ROOT TTrees
 
 
 
