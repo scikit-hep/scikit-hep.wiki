@@ -22,7 +22,17 @@ Although this typesystem has a "reference" type for cross-references, those cros
    * **Tensor:** array of some type (not necessarily numbers) with fixed dimensions.
       * **items:** sub-schema of items contained in the tensor;
       * **dimensions:** sequence of positive integers (one for vector, two for matrix, etc.) describing the fixed number of dimensions.
-
+   * **Collection:** list or multiset of some type with variable dimensions, may or may not be ordered.
+      * **items:** sub-schema of items contained in the collection;
+      * **ordered:** true if the collection has a meaningful order, false otherwise;
+      * **maxlength:** None for unlimited-length collections or a non-negative integer.
+   * **Mapping:** key-value map/dictionary/associative array.
+      * **keys:** sub-schema of keys in the mapping;
+      * **values:** sub-schema of values in the mapping.
+   * **Record:** record/struct/class with a fixed set of named, typed fields (often called a "product type").
+      * **fields:** mapping from field names to schemas.
+   * **Union:** tagged union of a set of types: a member may be an instance of any (often called a "sum type"). Useful for describing nullable types (e.g. _Union(Null(), String("utf-8", None))_) and class hierarchies (e.g. union of all concrete classes in the hierarchy).
+      * **possibilities:** unordered collection of unique possibilities (no overlaps), with unions of unions flattened to only one level.
 
 
 
