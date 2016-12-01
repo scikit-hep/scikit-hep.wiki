@@ -1,0 +1,34 @@
+# Dec 1, 2016
+
+**Jim:**
+
+Ostap is 90℅ standalone-ready, developing nicely in GitLab (will be migrated to GitHub). Forgot to ask about Boost dependence.
+
+Ostap continuous integration works, though simple "compile and run a few scripts" testing should be expanded to a full suite, using Nose.
+
+root_numpy will shed its ROOT dependence soon, Noel is working on modernizing Guy Barrand's ROOT I/O alternative as a default backend.
+
+Noel also has Pythonic MC-generator interfaces for Pythia, FastJet, and Delphes that uses Numpy record arrays and HDF5 instead of LHE files. I think this binary easy of doing things could become a new standard.
+
+Revised the "four pillars" of Dataset, Aggregation, Modeling, and Visualization to include Generators.
+
+We secured the name "root" in PyPI for a pip-based ROOT installer.
+
+I have an example of a type system to help define the idea of a general Dataset. Do what you want with the code; I have similar code in my Femtocode project, but it exists in GitHub (source and wiki) as an illustration of the level of generality I think we should be shooting for.
+
+We didn't talk about logos, but feel free to add one in SVG (try Inkscape, it's great) and we'll touch up and vote some months from now.
+
+Next week, we're moving the meeting to 15 minutes past the hour, rather than on the hour. This puts a hard cut-off of 45 minutes because of other meetings.
+
+**Sasha:**
+
+Vanya removed the Boost dependency from Ostap.
+
+**Jim:**
+
+Wow, that's great! We were thinking that was going to be difficult. I'm glad it's done— that will make user-acceptance easier.
+
+# Dec 8, 2016
+
+
+
