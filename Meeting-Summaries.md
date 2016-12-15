@@ -30,5 +30,19 @@ Wow, that's great! We were thinking that was going to be difficult. I'm glad it'
 
 # Dec 8, 2016
 
+There was a meeting, but I forgot to take minutes.
+
+# Dec 15, 2016
+
+We picked Feb 20 as a date for a first presentation to the DIANA-HEP group (you should have just got an e-mail about that).
+
+We're having troubles with Skype, so switch to Vidyo. Could somebody make a room named "Sciki-HEP"?
+
+Progress from Ostap and clarification on the "aggregations" layer in the diagram on #general.
+
+The next meeting is January 12. Happy holidays!
+
+# Jan 12, 2017
+
 
 
