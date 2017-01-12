@@ -1,6 +1,10 @@
+# Jan 19, 2017
+
+_Next meeting._
+
 # Jan 12, 2017
 
-Some points to discuss:
+Points that were discussed:
 * Basic idea of Manifesto - all happy.
 * Presentation of the project at DIANA/HEP topical meeting on Feb. 27th OK for everyone.
 * Suggestion to pick at least one topic to discuss more thoroughly at each team meeting. Apart from the usual round-table, of course.
