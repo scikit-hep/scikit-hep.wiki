@@ -1,5 +1,14 @@
 # Jan 12, 2017
 
+Some points to discuss:
+* Basic idea of Manifesto.
+* OK with everyone to have the presentation of the project at A DIANA/HEP topical meeting on Feb. 27th rather than 20th as originally planned?
+* Suggestion to pick at least one topic to discuss more thoroughly at each team meeting. Apart from the usual round-table, of course.
+* Topic and/or subpackage coordination. Need to identify at least one person for each, to push things forward.
+* Integration.
+* Code documentation, see comments in Manifesto.
+* Website scikit-hep.org, see comments in Manifesto.
+
 
 # Dec 15, 2016
 
