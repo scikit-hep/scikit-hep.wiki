@@ -1,8 +1,8 @@
 # Jan 12, 2017
 
 Some points to discuss:
-* Basic idea of Manifesto.
-* OK with everyone to have the presentation of the project at A DIANA/HEP topical meeting on Feb. 27th rather than 20th as originally planned?
+* Basic idea of Manifesto - all happy.
+* Presentation of the project at DIANA/HEP topical meeting on Feb. 27th OK for everyone.
 * Suggestion to pick at least one topic to discuss more thoroughly at each team meeting. Apart from the usual round-table, of course.
 * Topic and/or subpackage coordination. Need to identify at least one person for each, to push things forward.
 * Integration.
