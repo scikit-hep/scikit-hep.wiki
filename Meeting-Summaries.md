@@ -5,7 +5,7 @@ Some points to discuss:
 * Presentation of the project at DIANA/HEP topical meeting on Feb. 27th OK for everyone.
 * Suggestion to pick at least one topic to discuss more thoroughly at each team meeting. Apart from the usual round-table, of course.
 * Topic and/or subpackage coordination is necessary. Need to finalise identification of at least one person for each. Please update the Manifesto in places where you find your name relevant.
-* Integration: Jim and Sasha to coordinate. Action: add ideas discussed today (compilation and tests in different platforms, compilers, etc.) in Manifesto. 
+* Integration: Jim and Sasha to coordinate. Action: add ideas discussed today (compilation and tests in different platforms, compilers, etc.) in Manifesto. Sacha to look at ROOT installation with conda.
 * Code documentation, see comments in Manifesto.
 * Website scikit-hep.org, see comments in Manifesto.
 
