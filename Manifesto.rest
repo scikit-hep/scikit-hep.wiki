@@ -25,7 +25,7 @@ with the aim of providing Particle Physics at large with a Python package contai
 General info
 ------------
 
-The project started in Autumn 2016 and is actively being defined.
+The project started in Autumn 2016 and is presently being defined.
 
 The project homepage is http://scikit-hep.org/. The (future) releases are `registered on PyPI <http://pypi.python.org/pypi/scikit-hep>`_.
 The development is occurring at the `project's GitHub page <http://github.com/scikit-hep/scikit-hep>`_.
@@ -71,16 +71,17 @@ First stab from ER. Feel free to edit ...:
 =========================  ============================
 Package and/or topic       Name
 =========================  ============================
-Continuous integration     done?
+Continuous integration     Jim & Sasha
 Data aggregation           Jim (Histogrammar) & Noel
 Documentation              All
 Histogramming              Jim & Noel & Vanya
+Packaging                  Jim & Sasha
 Scripts                    Eduardo & Vanya
 Simulation                 Eduardo & Noel
 Datasets                   Noel & Vanya
 Units & constants          Eduardo
 Visualization              Dave & Noel
-Outreach                   Eduardo & Jim & ?
+Outreach                   Eduardo & Jim
 Website (OK, not code)     ?
 =========================  ============================
 
@@ -88,6 +89,14 @@ Website scikit-hep.org
 ----------------------
 
 We need to start building the website with basic info and links. Seems natural to have something already available when going public at the DIANA/HEP topical meeting on 20/02/2017. Is anyone interested in taking care of this? Or else maybe one of us knows somebody who might be interested in contributing with a website design?
+
+Continuous integration
+======================
+
+Clearly a very important aspect of the project, to have it up and running "at all times".
+
+HEP code drags old code so we need to support at least for now Python 2.6, 2.7 and 3.4.
+
 
 Packaging
 =========
@@ -140,20 +149,10 @@ Is the layout of https://github.com/scikit-hep/scikit-hep/blob/master/skhep/unit
 and https://github.com/scikit-hep/scikit-hep/blob/master/skhep/units/prefixes.py suitable?
 
 
-Continuous integration
-======================
-
-Clearly another very important aspect of the project, to have it up and running "at all times".
-
-HEP code drags old code so we need to support at least for now Python 2.6, 2.7 and 3.4.
-
-
 Outreach and tutorials
 ======================
 
-The way to reach to the community, train and explain. To be discussed and prepared in due time.
-
-**JP:** I expect to do a few of these at the Fermilab LPC.
+The way to reach to the community, train and explain. To be discussed and prepared in due time. All expected to contribute.
 
 
 Community feedback
@@ -171,6 +170,7 @@ scikit-hep.org site provides already the possibility of a mailing list such as
 feedback@scikit-hep.org?
 
 **JP:** I'm not sure how we can set up a mailing address with our DNS (short of running a mail host at all times). If the mailing address is actually a CERN e-group but the link is clearly spelled out on the website, that will be good enough. It's not like people memorize a support e-mail address.
+
 
 scikit-hep package structure
 ============================
@@ -230,7 +230,7 @@ First proposal from ER on the structure of the repository. Not complete nor fina
          units/
             __init__.py
             prefixes.py
-            si.py
+            units.py
          utils/
             __init__.py
          visualization/
@@ -319,6 +319,10 @@ code snippets for common tasks.
 
 Example of useful scripts could be:
 
+* Trivial script printing basic info on Scikit-HEP such as version, website and GitHub repository::
+
+   skhep-info
+
 * Convertion from a backend to another. Possibility is::
 
    skhep-convert --from file.root --to file.hdf5 --ignore-errors
@@ -391,7 +395,7 @@ Units and constants
 
 Subpackages **skhep/units/** and **skhep/constants/**.
 
-A first version of the units module is ready. It containts the basic units. Derived units will follow shortly.
+A first version of the units module is ready. It contains the basic units. Derived units will follow shortly.
 
 The definition of common physical constants will also be added shortly.
 
