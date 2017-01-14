@@ -94,9 +94,9 @@ Continuous integration
 ======================
 
 Clearly a very important aspect of the project, to have it up and running "at all times".
-
 HEP code drags old code so we need to support at least for now Python 2.6, 2.7 and 3.4.
 
+This topic should also take care of test coverage, see https://coveralls.io. We need to add this to the project.
 
 Packaging
 =========
