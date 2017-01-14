@@ -37,12 +37,12 @@ Core team
 
 Project started with:
 
-* Vanya Belyaev (LHCb)
-* Noel Dawe (ATLAS)
-* David Lange (CMS, DIANA)
-* Sasha Mazurov (LHCb)
-* Jim Pivarski (CMS, DIANA)
-* Eduardo Rodrigues (DIANA, LHCb)
+* Vanya Belyaev (ITEP, Moscow - LHCb)
+* Noel Dawe (University of Melbourne - ATLAS)
+* David Lange (Princeton University - CMS, DIANA)
+* Sasha Mazurov (University of Birmingham - LHCb)
+* Jim Pivarski (Princeton University - CMS, DIANA)
+* Eduardo Rodrigues (University of Cincinnati - DIANA, LHCb)
 
 Package pillars
 ---------------
