@@ -88,7 +88,10 @@ Website (OK, not code)     ?
 Website scikit-hep.org
 ----------------------
 
-We need to start building the website with basic info and links. Seems natural to have something already available when going public at the DIANA/HEP topical meeting on 20/02/2017. Is anyone interested in taking care of this? Or else maybe one of us knows somebody who might be interested in contributing with a website design?
+We need to start building the website with basic info and links. Seems natural to have something already available when going public at the DIANA/HEP topical meeting on 27/02/2017.
+For now the website index.html contains basic info.
+A person interested in taking care of designing a website is being identified?
+
 
 Continuous integration
 ======================
@@ -106,10 +109,10 @@ Distribution/deployment
 
 Possibilities to discuss:  **JP:** In order of priority!
 
-1. Standard PIP installation.
-2. PIP installation with wrapped ROOT.
-3. CVMFS at CERN.
-4. CONDA installation/channel.
+1. CONDA installation/channel.
+2. Standard PIP installation.
+3. PIP installation with wrapped ROOT.
+4. CVMFS at CERN.
 5. Spack installation.
 
 There are advantages, disadvantages and issues in all cases. Needs discussion in due time.
@@ -319,7 +322,7 @@ code snippets for common tasks.
 
 Example of useful scripts could be:
 
-* Trivial script printing basic info on Scikit-HEP such as version, website and GitHub repository::
+* Trivial script printing basic info on Scikit-HEP such as version, website and GitHub repository (this one already exists in the repo)::
 
    skhep-info
 
@@ -439,7 +442,7 @@ Likely to be a very important subpackage, **skhep/io/**, to deal with the I/O fr
 Logging
 -------
 
-Do we want/need extra code for logging purposes? Most probably.
+Do we want/need extra code for logging purposes?
 
 Package logging code can go in **skhep/logger/**.
 
@@ -484,6 +487,8 @@ Affiliated packages
 More advanced topic to be discussed with lower priority for now.
 
 **ER:** ideas for affiliated packages:
+
+* The ROOT team plans to have PyROOT as a genuine Python project. We should discuss with them on how both packages shold talk best ... Does it make sense to have PyROOT as part of Scikit-HEP given that ROOT is central anyway? To be discussed one we identify a contact person from the ROOT team.
 
 * hep_ml for reweighting of distributions (https://github.com/arogozhnikov/hep_ml).
 * A Python API for Hydra, a C++ header-only library designed for data analysis (https://github.com/MultithreadCorner/Hydra).
