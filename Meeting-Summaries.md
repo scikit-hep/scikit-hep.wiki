@@ -1,6 +1,19 @@
-# Jan 19, 2017
+# Jan 26, 2017
 
 _Next meeting._
+
+
+# Jan 19, 2017
+
+* Date for a first presentation of the project, which happens at a aDIANA/HEP topical meeting, now confirmed for Feb. 27th (resheduled from Feb. 20th).
+
+* Ostap is now mostly in bug-fixes mode. All developments on the side of the LHCb code are ported to the LHCb-agnostic version on GitLab. There are still more tests to prepare as that activity had been paused since Christmas.
+
+* Rootpy got various pull requests dealt with and a version 1.0 is soon to appear. This will be a legacy version. Future developments will then happen on the version (whatever format it will actually be in, still Under discussion) part of the Scikit-HEP project.
+
+* Idea put forward of starting to build the core of Scikit-HEP with root_numpy since it is the package that makes ROOT and the NumPy-based ecosystem talk to each other. Proposal for the way to include root_numpy in Scikit-HEP, with code, in 2 weeks from now. That's the idea/plan.
+
+* Core topic to be discussed in next meeting: datasets and aggregations (since at the core of the project).
 
 
 # Jan 12, 2017
