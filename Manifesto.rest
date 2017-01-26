@@ -99,6 +99,8 @@ Continuous integration
 Clearly a very important aspect of the project, to have it up and running "at all times".
 HEP code drags old code so we need to support at least for now Python 2.6, 2.7 and 3.4.
 
+Continuous integration done with Travis.
+
 This topic should also take care of test coverage, see https://coveralls.io. We need to add this to the project.
 
 Packaging
@@ -107,7 +109,7 @@ Packaging
 Distribution/deployment
 -----------------------
 
-Possibilities to discuss:  **JP:** In order of priority!
+Possibilities to discuss, in order of priority (best guess so far):
 
 1. CONDA installation/channel.
 2. Standard PIP installation.
@@ -201,6 +203,8 @@ First proposal from ER on the structure of the repository. Not complete nor fina
       scripts/                  # suite of Scikit-HEP scripts
       skhep/                    # the actual repo for all python subpackages
          __init__.py
+         exceptions.py
+         logger.py
          aggregation/
             __init__.py
          config/                # place to collect modules for python configuration, see e.g. affiliated packages in astropy
@@ -212,15 +216,10 @@ First proposal from ER on the structure of the repository. Not complete nor fina
             CODATA_2014.py      # File taken from http://physics.nist.gov/cuu/Constants/
          datasets/
             __init__.py
-         exceptions/
-            __init__.py
          extern/
             __init__.py
-            pyroot.py
             six.py
          io/
-            __init__.py
-         logger/
             __init__.py
          math/
             __init__.py
@@ -304,21 +303,19 @@ Subpackage **tutorials/** for:
 Tests
 -----
 
-**ER**: shall these be in a directory **tests/** at the top level, or rather a series of directories
-under **skhep/<module>/tests/** or ... ?
-If we go for the first option then it is anyway a good idea to mirror the structure under **skhep/**,
-.i.e. have **tests/units/**, **tests/constants/**, etc. It might seem like a burden but let's not forget
-that some of the packages will have various modules and should hence have various dedicated test files.
+Unit tests will go in a directory **tests/** at the top level rather than having a series of directories under **skhep/<module>/tests/**.
+Then it is a good idea to mirror the structure under **skhep/**, .i.e. have **tests/units/**, **tests/constants/**, etc. It might seem like a burden but let's not forget that some of the packages will have various modules and should hence have various dedicated test files.
 
-In any case we are almost sure to need a subdirectory **data/** to hold data (e.g. ROOT files) for tests.
+Another point: we are almost sure to need a subdirectory **data/** to hold data (e.g. ROOT files) for tests, and that's another argument for a top level **tests/**. That would make it easy to strip off everything not required for normal execution to make a small tarball. (Sometimes you have to do these awful things...)
 
-**JP:** If there's a **data/** directory with large files, required only for tests, then that's another argument for a top level **tests/**. That would make it easy to strip off everything not required for normal execution to make a small tarball. (Sometimes you have to do these awful things...)
+One can also exploit the **doctest** module, not to test the code (see unit tests above) is correct but rather to check that the documentation is correct based on the code.
 
 Scripts
 -------
 
 Scripts are extremely handy for well-defined and simple tasks. They avoid the need to write
-code snippets for common tasks.
+code snippets for common tasks. Agreed that Scikit-HEP scripts should have a common prefix since, unless the user is using virtualenv, they're invading his/her PATH. This way it is clear when a script is Scikit-HEP related.
+The ``skhep-`` prefix is the way to go.
 
 Example of useful scripts could be:
 
@@ -328,7 +325,7 @@ Example of useful scripts could be:
 
 * Convertion from a backend to another. Possibility is::
 
-   skhep-convert --from file.root --to file.hdf5 --ignore-errors
+   skhep-convert --from file.root --to file.h5 --ignore-errors
 
   (The ``--ignore-errors`` option would be a real option whereas ``--from`` and ``--to`` would be required arguments.)
 
@@ -336,7 +333,6 @@ Example of useful scripts could be:
 
    skhep-print-units
 
-**JP:** As in the above examples, these scripts should have a common prefix. Unless the user is using virtualenv, they're invading his/her PATH, so it should be obvious which ones are Scikit-HEP related. I like the ``skhep-`` prefix used here (with hyphens).
 
 Aggregation and datasets
 ------------------------
@@ -400,7 +396,7 @@ Subpackages **skhep/units/** and **skhep/constants/**.
 
 A first version of the units module is ready. It contains the basic units. Derived units will follow shortly.
 
-The definition of common physical constants will also be added shortly.
+The definition of common physical constants has also been added.
 
 Data files
 ----------
@@ -415,12 +411,7 @@ Possible candidates for data files under **skhep/data/**:
 Exceptions
 ----------
 
-ER: do we want/need a dedicated suite for exception handling? Most probably.
-The exceptions should also take care of non-implemented features.
-
-Obvious place is **skhep/exceptions/**.
-
-**JP:** Or just a **defs.py** or **core.py** with all the basic, essential stuff. Exception classes are one-liners, and there won't be many of them.
+ER: do we want/need a dedicated suite for exception handling? The exceptions should also take care of non-implemented features. A submodule such as **skhep/exceptions/** is probably not needed. A **exceptions.py** module seems enough.
 
 External packages
 -----------------
@@ -442,18 +433,14 @@ Likely to be a very important subpackage, **skhep/io/**, to deal with the I/O fr
 Logging
 -------
 
-Do we want/need extra code for logging purposes?
-
-Package logging code can go in **skhep/logger/**.
-
-**JP:** We should use Python's built-in logger, which can be configured in the **defs.py** or **core.py**.
+Do we want/need extra code for logging purposes? Package logging code can go in **skhep/logger/** unless there is not much, in which case a module **logger.py** does the job.
+We should use Python's built-in logger.
 
 Mathematics and statistics
 --------------------------
 
-**ER:** need for both **skhep/math/** and **skhep/stats/** directories?
+Need both **skhep/math/** and **skhep/stats/** directories since rather different topics in terms of code and usage.
 
-**JP:** Maybe **stats** under **math**?
 
 Modeling
 --------
@@ -467,12 +454,12 @@ or rather split into **skhep/models/** and  **skhep/fit/** for example.
 Simulation
 ----------
 
-**ER:** suggest a **skhep/simulation/** rather than **skhep/generators/** as originally suggested, since more general.  **JP:** Me, too.
+Simulation-related tools  will go under **skhep/simulation/**.
 
 General utilities
 -----------------
 
-Subpackage **skhep/utils/** as a placeholder for what does not fit elsewhere.  **JP:** Sure.
+Subpackage **skhep/utils/** as a placeholder for what does not fit elsewhere.
 
 Visualization
 -------------
