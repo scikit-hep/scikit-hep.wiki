@@ -1,6 +1,15 @@
-# Jan 26, 2017
+# Feb 2, 2017
 
 _Next meeting._
+
+
+# Jan 26, 2017
+
+* Lots of discussion about the way to go to start integrating Ostap in Scikit-HEP: as a standalone package, which means very little work, or with an integration under skhep/ ... Conclusion not reached. In any case one could start an integration in a branch so that everyone can comment on and contribute.
+
+* Need raised for simple examples of what we would like to do with the Scikit-HEP package. Opinion that it would help us, and the community, focus on how we see the project evolving. Everyone most welcome to put forward suggestions of examples, with code ... One can even write lines of code that still require the actual code called to be written inside skhep - but at least the API would be suggested this way.
+
+* Test coverage (see idea in Manifesto) to be set-up asap.
 
 
 # Jan 19, 2017
