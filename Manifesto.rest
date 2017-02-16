@@ -356,24 +356,6 @@ Requirements:
   so something like ``write( filename, backend=None )``
   (the backend option is only necessary for backends such as databases storing serialised objects.).
 
-Possible syntax - basic usage and conversions::
-
-   # Basic usage
-   from skhep import aggregation
-
-   h = aggregation.Histo(...)    # Histo would be the scikit-hep generic histogram class
-   h_root  = h.to( 'ROOT' )
-
-   h = aggregation.ROOTHisto( <THx instance> )
-   
-   h = aggregation.XxxHisto( <THx instance> )
-
-   # Conversions
-   h_skhep = aggregation.Histo(...)
-   h_root  = h_skhep.to( 'ROOT' )
-   h_TH1D  = h_skhep.to( ROOT.TH1D )
-   h_TH1D  = h_skhep.to( 'TH1D' )
-
 These ``.to(...)`` methods would call behind the scenes the relevant modules
 ``io.root``, ``io.numpy``, etc., implementing the ``read`` and ``write`` methods
 of each backend.
@@ -481,9 +463,6 @@ More advanced topic to be discussed with lower priority for now.
 * A Python API for Hydra, a C++ header-only library designed for data analysis (https://github.com/MultithreadCorner/Hydra).
 
 **ER:** note that in some cases it might be useful to promote a package from affiliated to part of the core of scikit-hep.
-The package PyPDT (https://pypi.python.org/pypi/PyPDT) seems like a very good candidate here. It would sit for example
-as  **skhep/simulation/pdt.py**.
-
 
 Project planning
 ================
